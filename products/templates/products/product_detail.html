@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden">
+        <div class="md:flex">
+            <div class="md:w-1/2">
+                {% if product.photo %}
+                <img src="{{ product.photo.url }}" alt="{{ product.name }}" 
+                     class="w-full h-96 object-cover">
+                {% else %}
+                <div class="w-full h-96 bg-gray-200 flex items-center justify-center">
+                    <span class="text-gray-400">Sin imagen</span>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="md:w-1/2 p-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-4">{{ product.name }}</h1>
+                <p class="text-gray-600 mb-6">{{ product.description }}</p>
+                
+                <div class="mb-6">
+                    <span class="text-3xl font-bold text-green-600">${{ product.price }}</span>
+                    {% if product.available %}
+                    <span class="ml-4 px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">
+                        Disponible
+                    </span>
+                    {% else %}
+                    <span class="ml-4 px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">
+                        No disponible
+                    </span>
+                    {% endif %}
+                </div>
+                
+                <div class="flex space-x-4">
+                    <a href="{% url 'list_product' %}" 
+                       class="bg-gray-600 text-white px-6 py-3 rounded hover:bg-gray-700 transition-colors duration-300">
+                        Volver
+                    </a>
+                    {% if product.available %}
+                    <a href="#" 
+                       class="bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-700 transition-colors duration-300">
+                        Agregar al carrito
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

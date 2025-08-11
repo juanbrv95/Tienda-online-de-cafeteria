@@ -1,1 +1,4 @@
 Django
+ipython==8.29.0
+pillow==11.0.0
+crispy-tailwind==1.0.3
